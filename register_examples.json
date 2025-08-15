@@ -1,0 +1,192 @@
+{
+    "register_examples": {
+        "minimal": {
+            "description": "Register dengan field minimal yang wajib",
+            "body": {
+                "name": "John Doe",
+                "email": "john@example.com",
+                "password": "password123",
+                "password_confirmation": "password123"
+            }
+        },
+        "with_device_name": {
+            "description": "Register dengan device name untuk tracking token",
+            "body": {
+                "name": "John Doe",
+                "email": "john@example.com",
+                "password": "password123",
+                "password_confirmation": "password123",
+                "device_name": "iPhone 15"
+            }
+        },
+        "full_profile": {
+            "description": "Register dengan semua field profil",
+            "body": {
+                "name": "John Doe",
+                "email": "john@example.com",
+                "password": "password123",
+                "password_confirmation": "password123",
+                "device_name": "MacBook Pro",
+                "phone": "+6281234567890",
+                "address": "Jl. Sudirman No. 123, Jakarta",
+                "date_of_birth": "1990-05-15",
+                "gender": "male",
+                "username": "johndoe"
+            }
+        },
+        "mobile_app": {
+            "description": "Register untuk aplikasi mobile",
+            "body": {
+                "name": "Jane Smith",
+                "email": "jane@example.com",
+                "password": "SecurePass123!",
+                "password_confirmation": "SecurePass123!",
+                "device_name": "Android Samsung Galaxy S24"
+            }
+        },
+        "web_app": {
+            "description": "Register untuk aplikasi web",
+            "body": {
+                "name": "Admin User",
+                "email": "admin@company.com",
+                "password": "Admin@2024!",
+                "password_confirmation": "Admin@2024!",
+                "device_name": "Chrome Browser - Windows"
+            }
+        },
+        "strong_password": {
+            "description": "Register dengan password yang sangat kuat",
+            "body": {
+                "name": "Secure User",
+                "email": "secure@example.com",
+                "password": "MySecure@Password2024!",
+                "password_confirmation": "MySecure@Password2024!",
+                "device_name": "Firefox Browser - Linux"
+            }
+        },
+        "indonesian_user": {
+            "description": "Register untuk user Indonesia",
+            "body": {
+                "name": "Budi Santoso",
+                "email": "budi@example.com",
+                "password": "Budi@2024!",
+                "password_confirmation": "Budi@2024!",
+                "device_name": "OPPO Reno 8",
+                "phone": "+6281234567890",
+                "address": "Jl. Thamrin No. 45, Jakarta Pusat",
+                "date_of_birth": "1985-08-20",
+                "gender": "male",
+                "username": "budi_santoso"
+            }
+        },
+        "business_user": {
+            "description": "Register untuk user bisnis",
+            "body": {
+                "name": "Sarah Johnson",
+                "email": "sarah.johnson@company.com",
+                "password": "Business@2024!",
+                "password_confirmation": "Business@2024!",
+                "device_name": "Dell Latitude 5520",
+                "phone": "+1234567890",
+                "address": "123 Business Ave, New York, NY 10001",
+                "date_of_birth": "1988-12-10",
+                "gender": "female",
+                "username": "sarah_j"
+            }
+        }
+    },
+    "error_examples": {
+        "password_mismatch": {
+            "description": "Error: Password tidak match",
+            "body": {
+                "name": "Error User",
+                "email": "error@example.com",
+                "password": "password123",
+                "password_confirmation": "differentpassword"
+            },
+            "expected_error": "The password confirmation does not match."
+        },
+        "email_exists": {
+            "description": "Error: Email sudah terdaftar",
+            "body": {
+                "name": "Duplicate User",
+                "email": "user@example.com",
+                "password": "password123",
+                "password_confirmation": "password123"
+            },
+            "expected_error": "The email has already been taken."
+        },
+        "short_password": {
+            "description": "Error: Password terlalu pendek",
+            "body": {
+                "name": "Short User",
+                "email": "short@example.com",
+                "password": "123",
+                "password_confirmation": "123"
+            },
+            "expected_error": "The password must be at least 8 characters."
+        },
+        "missing_fields": {
+            "description": "Error: Field required tidak ada",
+            "body": {
+                "name": "Missing User"
+            },
+            "expected_error": "The email field is required. The password field is required."
+        },
+        "invalid_email": {
+            "description": "Error: Format email tidak valid",
+            "body": {
+                "name": "Invalid User",
+                "email": "invalid-email",
+                "password": "password123",
+                "password_confirmation": "password123"
+            },
+            "expected_error": "The email must be a valid email address."
+        }
+    },
+    "curl_examples": {
+        "basic_register": "curl -X POST \"http://localhost:8000/api/register\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json\" \\\n  -d '{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\"\n  }'",
+        "with_device_name": "curl -X POST \"http://localhost:8000/api/register\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json\" \\\n  -d '{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\",\n    \"device_name\": \"Postman Test\"\n  }'"
+    },
+    "javascript_examples": {
+        "basic_register": "const response = await fetch('http://localhost:8000/api/register', {\n    method: 'POST',\n    headers: {\n        'Content-Type': 'application/json',\n        'Accept': 'application/json'\n    },\n    body: JSON.stringify({\n        name: 'John Doe',\n        email: 'john@example.com',\n        password: 'password123',\n        password_confirmation: 'password123'\n    })\n});\n\nconst data = await response.json();\nconsole.log(data);",
+        "with_error_handling": "try {\n    const response = await fetch('http://localhost:8000/api/register', {\n        method: 'POST',\n        headers: {\n            'Content-Type': 'application/json',\n            'Accept': 'application/json'\n        },\n        body: JSON.stringify({\n            name: 'John Doe',\n            email: 'john@example.com',\n            password: 'password123',\n            password_confirmation: 'password123'\n        })\n    });\n\n    const data = await response.json();\n    \n    if (response.ok) {\n        console.log('Registration successful:', data);\n        // Simpan token\n        localStorage.setItem('token', data.token);\n    } else {\n        console.error('Registration failed:', data);\n    }\n} catch (error) {\n    console.error('Network error:', error);\n}"
+    },
+    "php_examples": {
+        "basic_register": "$data = [\n    'name' => 'John Doe',\n    'email' => 'john@example.com',\n    'password' => 'password123',\n    'password_confirmation' => 'password123'\n];\n\n$ch = curl_init();\ncurl_setopt($ch, CURLOPT_URL, 'http://localhost:8000/api/register');\ncurl_setopt($ch, CURLOPT_POST, true);\ncurl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));\ncurl_setopt($ch, CURLOPT_RETURNTRANSFER, true);\ncurl_setopt($ch, CURLOPT_HTTPHEADER, [\n    'Content-Type: application/json',\n    'Accept: application/json'\n]);\n\n$response = curl_exec($ch);\n$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);\ncurl_close($ch);\n\necho \"HTTP Code: \" . $httpCode . \"\\n\";\necho \"Response: \" . $response . \"\\n\";"
+    },
+    "validation_rules": {
+        "name": "required, string, max 255 characters",
+        "email": "required, string, email format, max 255 characters, unique",
+        "password": "required, string, min 8 characters, confirmed",
+        "device_name": "nullable, string",
+        "phone": "nullable, string",
+        "address": "nullable, string",
+        "date_of_birth": "nullable, date format (YYYY-MM-DD)",
+        "gender": "nullable, string",
+        "username": "nullable, string"
+    },
+    "success_response": {
+        "status_code": 201,
+        "body": {
+            "message": "Registration successful",
+            "user": {
+                "id": 3,
+                "name": "John Doe",
+                "email": "john@example.com",
+                "created_at": "2024-01-15T10:30:00.000000Z"
+            },
+            "token": "3|abc123def456ghi789jkl012mno345pqr678stu901vwx234yz",
+            "token_type": "Bearer"
+        }
+    },
+    "error_response": {
+        "status_code": 422,
+        "body": {
+            "message": "The given data was invalid.",
+            "errors": {
+                "email": ["The email has already been taken."]
+            }
+        }
+    }
+}
